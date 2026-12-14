@@ -1,0 +1,1006 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Giáng Sinh Vui Vẻ </title>
+    <style> 
+        @import url('https://fonts.googleapis.com/css2?family=Great+Vibes&family=Patrick+Hand&display=swap');
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            background-color: #0d0606;
+            background-image: repeating-linear-gradient(
+                90deg,
+                #160909 0px,
+                #160909 18px,
+                #0a0404 18px,
+                #0a0404 36px
+            );
+            height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            overflow: hidden;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            color: #fff;
+            user-select: none;
+        }
+
+        /* =========================================
+           1. ĐỐM SÁNG BAY DẪN CHUYỂN CẢNH
+           ========================================= */
+        .magic-orb {
+            position: fixed;
+            width: 14px;
+            height: 14px;
+            border-radius: 50%;
+            background: #fff9c4;
+            box-shadow: 0 0 18px 8px #ffd54f, 0 0 40px 18px rgba(255, 179, 0, 0.7);
+            pointer-events: none;
+            z-index: 90;
+            opacity: 0;
+            transform: translate(-50%, -50%);
+            transition: top 0.65s cubic-bezier(0.25, 1, 0.5, 1),
+                        left 0.65s cubic-bezier(0.25, 1, 0.5, 1),
+                        opacity 0.4s ease;
+        }
+
+        /* =========================================
+           2. SÂN KHẤU CĂN PHÒNG (CỬA SỔ + LÒ SƯỞI + CÂY)
+           ========================================= */
+        .room-stage {
+            position: relative;
+            width: 920px;
+            max-width: 96vw;
+            height: 460px;
+            display: flex;
+            align-items: flex-end;
+            justify-content: space-between;
+            padding: 20px 35px 35px 35px;
+            z-index: 5;
+        }
+
+        .header-title {
+            position: absolute;
+            top: 18px;
+            left: 50%;
+            transform: translateX(-50%) scale(0.9);
+            font-family: 'Great Vibes', 'Brush Script MT', cursive;
+            font-size: clamp(2.2rem, 4.5vw, 3.3rem);
+            color: #ffd54f;
+            text-shadow: 0 0 10px #ffb300, 0 0 25px #ff8f00, 0 0 40px #ff6f00;
+            letter-spacing: 2px;
+            white-space: nowrap;
+            opacity: 0;
+            transition: opacity 0.9s ease, transform 0.9s ease;
+            z-index: 10;
+        }
+
+        .header-title.show {
+            opacity: 1;
+            transform: translateX(-50%) scale(1);
+        }
+
+        /* --- BÊN TRÁI: CỬA SỔ ĐÊM TUYẾT --- */
+        .window-box {
+            width: 145px;
+            height: 225px;
+            border: 8px solid #7f1d1d;
+            box-shadow: 0 0 20px rgba(127, 29, 29, 0.65), inset 0 0 15px #050a18;
+            position: relative;
+            overflow: hidden;
+            margin-bottom: 30px;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            grid-template-rows: 1fr 1fr;
+            gap: 5px;
+            padding: 5px;
+            background-color: #7f1d1d;
+            opacity: 0;
+            transform: scale(0.85);
+            transition: opacity 0.75s ease, transform 0.75s cubic-bezier(0.34, 1.56, 0.64, 1);
+        }
+
+        .window-box.show {
+            opacity: 1;
+            transform: scale(1);
+        }
+
+        .window-pane {
+            background: radial-gradient(circle at top, #172a5c, #0a1229);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .pane-dot {
+            position: absolute;
+            width: 2px;
+            height: 2px;
+            background: #fff;
+            border-radius: 50%;
+            opacity: 0.85;
+        }
+
+        /* --- Ở GIỮA: LÒ SƯỞI --- */
+        .fireplace-section {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            position: relative;
+        }
+
+        .wreath {
+            width: 72px;
+            height: 72px;
+            border-radius: 50%;
+            border: 15px dotted #2e7d32;
+            box-shadow: 0 0 14px rgba(46, 125, 50, 0.85);
+            position: relative;
+            margin-bottom: 14px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            opacity: 0;
+            transform: scale(0.3) rotate(-30deg);
+            transition: opacity 0.65s ease, transform 0.65s cubic-bezier(0.34, 1.56, 0.64, 1);
+        }
+
+        .wreath.show {
+            opacity: 1;
+            transform: scale(1) rotate(0deg);
+        }
+
+        .wreath::after {
+            content: '🎀';
+            position: absolute;
+            bottom: -13px;
+            font-size: 19px;
+            filter: drop-shadow(0 0 4px #ff1744);
+        }
+
+        .fireplace-structure {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            opacity: 0;
+            transform: translateY(25px) scaleY(0.8);
+            transform-origin: bottom;
+            transition: opacity 0.7s ease, transform 0.7s cubic-bezier(0.22, 1, 0.36, 1);
+        }
+
+        .fireplace-structure.show {
+            opacity: 1;
+            transform: translateY(0) scaleY(1);
+        }
+
+        .mantel-top {
+            width: 205px;
+            height: 15px;
+            background: repeating-linear-gradient(90deg, #8d4925 0 4px, #5c2d16 4px 6px);
+            border-radius: 3px;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.7);
+            position: relative;
+            display: flex;
+            justify-content: space-between;
+            padding: 0 14px;
+        }
+
+        .candle {
+            width: 8px;
+            height: 18px;
+            background: #fff8e1;
+            margin-top: -18px;
+            position: relative;
+            border-radius: 2px;
+        }
+
+        .candle::before {
+            content: '';
+            position: absolute;
+            top: -7px;
+            left: 2px;
+            width: 4px;
+            height: 6px;
+            background: #ffca28;
+            border-radius: 50%;
+            box-shadow: 0 0 8px #ff6f00;
+            animation: flicker 0.4s infinite alternate;
+        }
+
+        .fireplace-body {
+            width: 184px;
+            height: 128px;
+            background-color: #7f1d1d;
+            background-image: radial-gradient(#b91c1c 1.5px, transparent 1.5px);
+            background-size: 5px 5px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: flex-end;
+            position: relative;
+            border-left: 4px solid #450a0a;
+            border-right: 4px solid #450a0a;
+        }
+
+        .stockings {
+            position: absolute;
+            top: 4px;
+            width: 150px;
+            display: flex;
+            justify-content: space-around;
+            font-size: 19px;
+        }
+
+        .fire-hole {
+            width: 90px;
+            height: 72px;
+            background: #1a0808;
+            border-radius: 45px 45px 0 0;
+            border: 4px solid #450a0a;
+            border-bottom: none;
+            display: flex;
+            justify-content: center;
+            align-items: flex-end;
+            overflow: hidden;
+            box-shadow: inset 0 0 15px #000;
+        }
+
+        .flames {
+            width: 58px;
+            height: 45px;
+            background: radial-gradient(circle at bottom, #fff59d, #ff9800 50%, #e65100 85%, transparent);
+            border-radius: 50% 50% 20% 20%;
+            animation: fireDance 0.35s infinite alternate;
+            filter: drop-shadow(0 0 12px #ff6d00);
+        }
+
+        .rug {
+            width: 265px;
+            height: 26px;
+            background: radial-gradient(ellipse at center, #b91c1c 60%, #7f1d1d 90%, #fcd34d 100%);
+            border-radius: 50%;
+            margin-top: -4px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.85);
+            opacity: 0;
+            transform: scale(0.3);
+            transition: opacity 0.65s ease, transform 0.65s cubic-bezier(0.34, 1.56, 0.64, 1);
+        }
+
+        .rug.show {
+            opacity: 1;
+            transform: scale(1);
+        }
+
+        /* --- BÊN PHẢI: CÂY THÔNG XẾP TỪ TÊN TRƯƠNG QUỲNH THẢO MY --- */
+        .tree-wrapper {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            min-width: 255px;
+            min-height: 365px;
+            justify-content: flex-end;
+            position: relative;
+        }
+
+        .tree-star {
+            font-size: 26px;
+            color: #ffd54f;
+            text-shadow: 0 0 12px #ffd54f, 0 0 24px #ff8f00;
+            margin-bottom: 2px;
+            opacity: 0;
+            transform: scale(0.2);
+            transition: opacity 0.45s ease, transform 0.45s cubic-bezier(0.34, 1.56, 0.64, 1);
+        }
+
+        .tree-star.show {
+            opacity: 1;
+            transform: scale(1);
+            animation: pulseStar 1.2s infinite alternate;
+        }
+
+        .text-tree {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            line-height: 1.22;
+            min-height: 295px;
+        }
+
+        .tree-line {
+            white-space: nowrap;
+            font-weight: 800;
+            font-size: 11.5px;
+            letter-spacing: 1.5px;
+            min-height: 14px;
+        }
+
+        .leaf-letter {
+            color: #2ecc71;
+            text-shadow: 0 0 6px rgba(46, 204, 113, 0.75);
+            display: inline-block;
+            animation: charPop 0.16s ease-out forwards;
+        }
+
+        .light-letter {
+            animation: charPop 0.16s ease-out forwards, ledBlink 1s infinite alternate;
+        }
+
+        .trunk-letter {
+            color: #a16207;
+            text-shadow: 0 0 5px rgba(161, 98, 7, 0.85);
+            display: inline-block;
+            font-size: 11px;
+            letter-spacing: 2px;
+            animation: charPop 0.16s ease-out forwards;
+        }
+
+        .pen-cursor {
+            display: inline-block;
+            width: 2px;
+            height: 11px;
+            background: #ffd54f;
+            margin-left: 2px;
+            vertical-align: middle;
+            box-shadow: 0 0 8px #ffd54f;
+        }
+
+        .gifts-row {
+            display: flex;
+            gap: 8px;
+            margin-top: 5px;
+            align-items: flex-end;
+            opacity: 0;
+            transform: translateY(12px) scale(0.85);
+            transition: opacity 0.55s ease, transform 0.55s cubic-bezier(0.34, 1.56, 0.64, 1);
+        }
+
+        .gifts-row.show {
+            opacity: 1;
+            transform: translateY(0) scale(1);
+        }
+
+        .gift-box {
+            width: 28px;
+            height: 22px;
+            position: relative;
+            border-radius: 2px;
+            box-shadow: 0 3px 6px rgba(0,0,0,0.7);
+        }
+        .gift-box::before {
+            content: '';
+            position: absolute;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 4px;
+            height: 100%;
+            background: #ffd54f;
+        }
+        .gift-box::after {
+            content: '';
+            position: absolute;
+            top: 50%;
+            transform: translateY(-50%);
+            height: 4px;
+            width: 100%;
+            background: #ffd54f;
+        }
+        .g-red { background: #c62828; }
+        .g-blue { background: #1565c0; height: 26px; }
+        .g-green { background: #2e7d32; }
+
+        /* =========================================
+           3. TẤM THIỆP GIẤY NOTE HIỆN GIỮA CĂN PHÒNG
+           ========================================= */
+        .note-wrapper {
+            position: fixed;
+            top: 52%;
+            left: 50%;
+            transform: translate(-50%, -42%) scale(0.75) rotate(-4deg);
+            z-index: 60;
+            opacity: 0;
+            pointer-events: none;
+            transition: opacity 0.6s ease, transform 0.65s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+        }
+
+        .note-wrapper.open {
+            opacity: 1;
+            pointer-events: auto;
+            transform: translate(-50%, -50%) scale(1) rotate(0deg);
+        }
+
+        .note-stack {
+            position: relative;
+            width: 315px;
+            max-width: 88vw;
+        }
+
+        .paper-back-1 {
+            position: absolute;
+            inset: 0;
+            background: #fbcfe8;
+            border-radius: 3px;
+            transform: rotate(4.5deg) translate(8px, 6px);
+            box-shadow: 0 8px 20px rgba(0,0,0,0.55);
+        }
+
+        .paper-back-2 {
+            position: absolute;
+            inset: 0;
+            background: #fef08a;
+            border-radius: 3px;
+            transform: rotate(-3.5deg) translate(-6px, 8px);
+            box-shadow: 0 8px 20px rgba(0,0,0,0.55);
+        }
+
+        .paper-main {
+            position: relative;
+            background: #fffbeb;
+            color: #4a3525;
+            padding: 30px 24px 26px 32px;
+            border-radius: 3px;
+            box-shadow: 0 12px 32px rgba(0,0,0,0.65);
+            text-align: center;
+            font-family: 'Patrick Hand', 'Comic Sans MS', cursive, sans-serif;
+            background-image: radial-gradient(#332218 4px, transparent 5px);
+            background-size: 24px 28px;
+            background-position: 6px 12px;
+            background-repeat: repeat-y;
+            min-height: 295px;
+            display: flex;
+            flex-direction: column;
+            justify-content: flex-start;
+        }
+
+        .paper-clip {
+            position: absolute;
+            top: -15px;
+            left: 38px;
+            font-size: 26px;
+            transform: rotate(-15deg);
+        }
+
+        .paper-heart {
+            position: absolute;
+            top: 10px;
+            right: 15px;
+            font-size: 21px;
+            color: #f472b6;
+        }
+
+        .close-card-btn {
+            position: absolute;
+            top: -12px;
+            right: -12px;
+            width: 26px;
+            height: 26px;
+            border-radius: 50%;
+            background: #c62828;
+            color: white;
+            border: 2px solid #fff;
+            font-size: 12px;
+            font-weight: bold;
+            cursor: pointer;
+            box-shadow: 0 3px 8px rgba(0,0,0,0.4);
+            opacity: 0.85;
+        }
+
+        .card-heading {
+            color: #d97706;
+            font-size: 1.5rem;
+            font-weight: bold;
+            margin-bottom: 10px;
+            min-height: 32px;
+        }
+
+        .card-body {
+            font-size: 1.05rem;
+            line-height: 1.46;
+            color: #5c4033;
+        }
+
+        .card-body p {
+            margin-bottom: 10px;
+            min-height: 22px;
+        }
+
+        .card-footer {
+            margin-top: 8px;
+            font-size: 1.2rem;
+            font-weight: bold;
+            color: #b45309;
+            letter-spacing: 1px;
+            min-height: 26px;
+        }
+
+        .note-pen-cursor {
+            display: inline-block;
+            width: 2px;
+            height: 15px;
+            background: #d97706;
+            margin-left: 2px;
+            vertical-align: middle;
+            animation: blinkCursor 0.6s infinite;
+        }
+
+        /* Tuyết rơi */
+        .snowflake {
+            position: fixed;
+            top: -10px;
+            background: white;
+            border-radius: 50%;
+            opacity: 0.85;
+            pointer-events: none;
+            z-index: 25;
+            animation: snowFall linear infinite;
+        }
+
+        /* Nút điều khiển siêu gọn ở góc dưới */
+        .mini-controls {
+            position: fixed;
+            bottom: 12px;
+            right: 12px;
+            z-index: 80;
+            display: flex;
+            gap: 6px;
+            opacity: 0.55;
+            transition: opacity 0.3s;
+        }
+
+        .mini-controls:hover {
+            opacity: 1;
+        }
+
+        .mini-controls button {
+            background: rgba(255, 255, 255, 0.14);
+            border: 1px solid rgba(255, 255, 255, 0.25);
+            color: #fff;
+            padding: 4px 11px;
+            border-radius: 14px;
+            font-size: 11px;
+            cursor: pointer;
+            backdrop-filter: blur(4px);
+            outline: none;
+            transition: transform 0.15s;
+        }
+
+        .mini-controls button:hover {
+            transform: scale(1.05);
+        }
+
+        @keyframes blinkCursor {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0; }
+        }
+
+        @keyframes charPop {
+            0% { opacity: 0; transform: scale(1.4); }
+            100% { opacity: 1; transform: scale(1); }
+        }
+
+        @keyframes flicker {
+            from { transform: scale(0.9); opacity: 0.8; }
+            to { transform: scale(1.15); opacity: 1; }
+        }
+
+        @keyframes fireDance {
+            0% { transform: scaleY(0.92) scaleX(1.03); }
+            100% { transform: scaleY(1.08) scaleX(0.96); }
+        }
+
+        @keyframes pulseStar {
+            from { transform: scale(1); }
+            to { transform: scale(1.25); }
+        }
+
+        @keyframes ledBlink {
+            0% { color: #ff1744; text-shadow: 0 0 8px #ff1744; }
+            50% { color: #ffd54f; text-shadow: 0 0 10px #ffd54f; }
+            100% { color: #40c4ff; text-shadow: 0 0 10px #40c4ff; }
+        }
+
+        @keyframes snowFall {
+            to { transform: translateY(105vh); }
+        }
+
+        @media (max-width: 720px) {
+            .window-box { display: none; }
+            .room-stage { justify-content: center; gap: 18px; padding: 10px; }
+            .tree-line { font-size: 9.5px; }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="magic-orb" id="magicOrb"></div>
+
+    <div class="room-stage" id="roomStage">
+        <h1 class="header-title" id="headerTitle">Merry Christmas</h1>
+
+        <!-- 1. Cửa sổ đêm tuyết bên trái -->
+        <div class="window-box" id="windowBox">
+            <div class="window-pane"></div>
+            <div class="window-pane"></div>
+            <div class="window-pane"></div>
+            <div class="window-pane"></div>
+        </div>
+
+        <!-- 2. Lò sưởi & Thảm đỏ ở giữa -->
+        <div class="fireplace-section">
+            <div class="wreath" id="wreath"></div>
+            <div class="fireplace-structure" id="fireplaceStructure">
+                <div class="mantel-top">
+                    <div class="candle"></div>
+                    <div class="candle"></div>
+                </div>
+                <div class="fireplace-body">
+                    <div class="stockings">
+                        <span>🧦</span>
+                        <span>🧦</span>
+                    </div>
+                    <div class="fire-hole">
+                        <div class="flames"></div>
+                    </div>
+                </div>
+            </div>
+            <div class="rug" id="rug"></div>
+        </div>
+
+        <!-- 3. Cây thông từ từ viết bằng tên Trương Quỳnh Thảo My bên phải -->
+        <div class="tree-wrapper" id="treeWrapper">
+            <div class="tree-star" id="treeStar">★</div>
+            <div class="text-tree" id="textTree"></div>
+            <div class="gifts-row" id="giftsRow">
+                <div class="gift-box g-red"></div>
+                <div class="gift-box g-blue"></div>
+                <div class="gift-box g-green"></div>
+                <div class="gift-box g-red"></div>
+            </div>
+        </div>
+    </div>
+
+    <!-- 4. Thiệp giấy note bật lên giữa màn hình và từ từ viết chữ -->
+    <div class="note-wrapper" id="noteWrapper">
+        <div class="note-stack">
+            <div class="paper-back-1"></div>
+            <div class="paper-back-2"></div>
+            <div class="paper-main">
+                <span class="paper-clip">📎</span>
+                <span class="paper-heart">💗</span>
+                <button class="close-card-btn" onclick="toggleCard(false)">✕</button>
+                
+                <div class="card-heading" id="cardHeading"></div>
+                <div class="card-body">
+                    <p id="cardPara1"></p>
+                    <p id="cardPara2"></p>
+                </div>
+                <div class="card-footer" id="cardFooter"></div>
+            </div>
+        </div>
+    </div>
+    <!-- =========================================================================
+         [GẮN NHẠC CỦA BẠN VÀO ĐÂY]
+         Điền tên file nhạc (vd: "nhac.mp3") hoặc đường link trực tiếp vào src=""
+         ========================================================================= -->
+    <audio id="bgMusic" src="nhacgiangsinh.mp3" loop preload="auto"></audio>
+
+    <!-- Nút điều khiển siêu gọn ở góc dưới bên phải -->
+    <div class="mini-controls">
+        <button onclick="runFullSequence()">🔄 Chạy lại</button>
+        <button onclick="toggleCard(true)">💌 Mở thiệp</button>
+        <button id="musicBtn" onclick="toggleMusic()">🔇 Bật nhạc</button>
+    </div>
+
+    <script>
+        const FULL_NAME = "Trương Quỳnh Thảo My";
+        const SHORT_NAME = "Thảo My";
+        let sequenceId = 0;
+
+        function sleep(ms) {
+            return new Promise(resolve => setTimeout(resolve, ms));
+        }
+
+        function moveOrbTo(element) {
+            const orb = document.getElementById('magicOrb');
+            const rect = element.getBoundingClientRect();
+            orb.style.opacity = '1';
+            orb.style.left = (rect.left + rect.width / 2) + 'px';
+            orb.style.top = (rect.top + rect.height / 2) + 'px';
+        }
+
+        function hideOrb() {
+            document.getElementById('magicOrb').style.opacity = '0';
+        }
+
+        /* =========================================
+           1. TẠO DỮ LIỆU TÊN XẾP HÌNH CÂY THÔNG
+           ========================================= */
+        function generatePyramidLines(fullName) {
+            const words = fullName.trim().split(/\s+/);
+            const lines = [];
+            let builtSuffix = "";
+
+            for (let w = words.length - 1; w >= 0; w--) {
+                const word = words[w];
+                for (let c = 1; c <= word.length; c++) {
+                    const partialWord = word.slice(0, c);
+                    const currentLine = builtSuffix ? `${partialWord} ${builtSuffix}` : partialWord;
+                    lines.push(currentLine);
+                }
+                builtSuffix = builtSuffix ? `${word} ${builtSuffix}` : word;
+            }
+            return lines;
+        }
+
+        async function typeTreeRow(container, text, letterClass, allowLights, runId, speed) {
+            const cursor = document.createElement('span');
+            cursor.className = 'pen-cursor';
+            container.appendChild(cursor);
+
+            for (let char of text) {
+                if (runId !== sequenceId) return;
+
+                const span = document.createElement('span');
+                if (char === ' ') {
+                    span.innerHTML = '&nbsp;';
+                } else {
+                    span.textContent = char;
+                    span.className = letterClass;
+                    if (allowLights && Math.random() < 0.25) {
+                        span.classList.add('light-letter');
+                        span.style.animationDelay = `0s, ${(Math.random() * 1.2).toFixed(2)}s`;
+                    }
+                }
+                container.insertBefore(span, cursor);
+                await sleep(speed);
+            }
+
+            cursor.remove();
+        }
+
+        /* =========================================
+           2. HIỆU ỨNG VIẾT CHỮ TRÊN THIỆP GIẤY NOTE
+           ========================================= */
+        async function typeNoteBlock(element, segments, runId, charDelay = 34) {
+            const cursor = document.createElement('span');
+            cursor.className = 'note-pen-cursor';
+            element.appendChild(cursor);
+
+            for (const seg of segments) {
+                let targetNode = element;
+                if (seg.bold) {
+                    const b = document.createElement('b');
+                    element.insertBefore(b, cursor);
+                    targetNode = b;
+                }
+
+                for (const char of Array.from(seg.text)) {
+                    if (runId !== sequenceId) return;
+
+                    if (char === '\n') {
+                        const br = document.createElement('br');
+                        element.insertBefore(br, cursor);
+                    } else if (seg.bold) {
+                        targetNode.textContent += char;
+                    } else {
+                        element.insertBefore(document.createTextNode(char), cursor);
+                    }
+                    await sleep(charDelay);
+                }
+            }
+
+            cursor.remove();
+        }
+
+        async function startWritingCard(runId) {
+            const headingEl = document.getElementById('cardHeading');
+            const para1El = document.getElementById('cardPara1');
+            const para2El = document.getElementById('cardPara2');
+            const footerEl = document.getElementById('cardFooter');
+
+            headingEl.innerHTML = '';
+            para1El.innerHTML = '';
+            para2El.innerHTML = '';
+            footerEl.innerHTML = '';
+
+            await sleep(500);
+            if (runId !== sequenceId) return;
+
+            await typeNoteBlock(headingEl, [{ text: 'merry christmas 🎄' }], runId, 42);
+            await sleep(180);
+            if (runId !== sequenceId) return;
+
+            await typeNoteBlock(para1El, [
+                { text: 'Sắp đến ngày lễ giáng sinh, trời đã bắt đầu lạnh rồi ' },
+                { text: SHORT_NAME, bold: true },
+                { text: ' nhớ mặc áo ấm vào nhaaaaa ♡!' }
+            ], runId, 32);
+            await sleep(220);
+            if (runId !== sequenceId) return;
+
+            await typeNoteBlock(para2El, [
+                { text: 'Gửi bạn một vài lời chúc nhỏ nhỏ.\nChúc bạn có một giáng sinh an lành, ấm áp, ngập tràn những yêu thương và cùng những điều hạnh phúc nhất.\nMong bạn sẽ luôn nở nụ cười xinh trên môi, và mong rằng những điều tốt đẹp sẽ đến bên bạn nha.' }
+            ], runId, 28);
+            await sleep(220);
+            if (runId !== sequenceId) return;
+
+            await typeNoteBlock(footerEl, [{ text: 'GIÁNG SINH VUI VẺ' }], runId, 48);
+        }
+        /* =========================================
+           3. KỊCH BẢN CHUYỂN CẢNH TỰ ĐỘNG
+           ========================================= */
+        async function runFullSequence() {
+            sequenceId++;
+            const runId = sequenceId;
+
+            const windowBox = document.getElementById('windowBox');
+            const rug = document.getElementById('rug');
+            const fireplace = document.getElementById('fireplaceStructure');
+            const wreath = document.getElementById('wreath');
+            const treeStar = document.getElementById('treeStar');
+            const textTree = document.getElementById('textTree');
+            const giftsRow = document.getElementById('giftsRow');
+            const headerTitle = document.getElementById('headerTitle');
+            const noteWrapper = document.getElementById('noteWrapper');
+
+            windowBox.classList.remove('show');
+            rug.classList.remove('show');
+            fireplace.classList.remove('show');
+            wreath.classList.remove('show');
+            treeStar.classList.remove('show');
+            giftsRow.classList.remove('show');
+            headerTitle.classList.remove('show');
+            noteWrapper.classList.remove('open');
+            textTree.innerHTML = '';
+
+            await sleep(400);
+            if (runId !== sequenceId) return;
+            moveOrbTo(windowBox);
+            await sleep(450);
+            if (runId !== sequenceId) return;
+            windowBox.classList.add('show');
+
+            await sleep(550);
+            if (runId !== sequenceId) return;
+            moveOrbTo(rug);
+            await sleep(450);
+            if (runId !== sequenceId) return;
+            rug.classList.add('show');
+
+            await sleep(500);
+            if (runId !== sequenceId) return;
+            moveOrbTo(fireplace);
+            await sleep(450);
+            if (runId !== sequenceId) return;
+            fireplace.classList.add('show');
+
+            await sleep(500);
+            if (runId !== sequenceId) return;
+            moveOrbTo(wreath);
+            await sleep(450);
+            if (runId !== sequenceId) return;
+            wreath.classList.add('show');
+
+            await sleep(500);
+            if (runId !== sequenceId) return;
+            moveOrbTo(treeStar);
+            await sleep(450);
+            if (runId !== sequenceId) return;
+            hideOrb();
+            treeStar.classList.add('show');
+            await sleep(250);
+
+            const leafLines = generatePyramidLines(FULL_NAME);
+            for (let lineText of leafLines) {
+                if (runId !== sequenceId) return;
+                const row = document.createElement('div');
+                row.className = 'tree-line';
+                textTree.appendChild(row);
+                await typeTreeRow(row, lineText, 'leaf-letter', true, runId, 20);
+                await sleep(28);
+            }
+
+            for (let i = 0; i < 3; i++) {
+                if (runId !== sequenceId) return;
+                const row = document.createElement('div');
+                row.className = 'tree-line';
+                textTree.appendChild(row);
+                await typeTreeRow(row, SHORT_NAME, 'trunk-letter', false, runId, 26);
+                await sleep(35);
+            }
+
+            if (runId !== sequenceId) return;
+            giftsRow.classList.add('show');
+
+            await sleep(450);
+            if (runId !== sequenceId) return;
+            headerTitle.classList.add('show');
+
+            await sleep(1100);
+            if (runId !== sequenceId) return;
+            noteWrapper.classList.add('open');
+            await startWritingCard(runId);
+        }
+
+        function toggleCard(show) {
+            const noteWrapper = document.getElementById('noteWrapper');
+            if (show) {
+                sequenceId++;
+                noteWrapper.classList.add('open');
+                startMusic();
+                startWritingCard(sequenceId);
+            } else {
+                sequenceId++;
+                noteWrapper.classList.remove('open');
+            }
+        }
+        /* =========================================
+           4. HẠT SAO CỬA SỔ & TUYẾT RƠI NỀN
+           ========================================= */
+        document.querySelectorAll('.window-pane').forEach(pane => {
+            for (let i = 0; i < 12; i++) {
+                const dot = document.createElement('div');
+                dot.className = 'pane-dot';
+                dot.style.top = Math.random() * 90 + '%';
+                dot.style.left = Math.random() * 90 + '%';
+                dot.style.opacity = (Math.random() * 0.7 + 0.3).toFixed(2);
+                pane.appendChild(dot);
+            }
+        });
+
+        function createSnowflake() {
+            const snow = document.createElement('div');
+            snow.classList.add('snowflake');
+            const size = Math.random() * 4 + 2 + 'px';
+            snow.style.width = size;
+            snow.style.height = size;
+            snow.style.left = Math.random() * 100 + 'vw';
+            snow.style.animationDuration = Math.random() * 3 + 4 + 's';
+            document.body.appendChild(snow);
+            setTimeout(() => snow.remove(), 7000);
+        }
+        setInterval(createSnowflake, 110);
+
+        /* =========================================
+           5. ĐIỀU KHIỂN PHÁT NHẠC
+           ========================================= */
+        const bgMusic = document.getElementById('bgMusic');
+        const musicBtn = document.getElementById('musicBtn');
+
+        function startMusic() {
+            if (!bgMusic.getAttribute('src')) return;
+            bgMusic.play().then(() => {
+                musicBtn.textContent = '🔊 Tắt nhạc';
+            }).catch(() => {});
+        }
+
+        function toggleMusic() {
+            if (!bgMusic.getAttribute('src')) {
+                alert('Bạn chưa điền đường dẫn tệp nhạc vào thuộc tính src="" của thẻ <audio id="bgMusic">!');
+                return;
+            }
+            if (!bgMusic.paused) {
+                bgMusic.pause();
+                musicBtn.textContent = '🔇 Bật nhạc';
+            } else {
+                startMusic();
+            }
+        }
+
+        window.onload = () => {
+            runFullSequence();
+            startMusic();
+            document.body.addEventListener('click', function autoAudio(e) {
+                if (e.target.closest('.mini-controls')) return;
+                startMusic();
+                document.body.removeEventListener('click', autoAudio);
+            }, { once: true });
+        };
+    </script>
+</body>
+</html>
